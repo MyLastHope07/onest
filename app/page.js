@@ -281,7 +281,7 @@ export default function AlumniConnect() {
     }
   }, [user])
 
-  // College search functionality
+  // College search functionality with dummy data for testing
   const searchColleges = async (searchTerm) => {
     if (!searchTerm.trim()) {
       setSearchResults([])
@@ -289,10 +289,32 @@ export default function AlumniConnect() {
     }
     
     setIsSearching(true)
+    
+    // Dummy college data for testing
+    const dummyColleges = [
+      { clusterID: "MSRIT001", name: "M.S. Ramaiah Institute of Technology" },
+      { clusterID: "RVCE002", name: "R.V. College of Engineering" },
+      { clusterID: "PESIT003", name: "PES Institute of Technology" },
+      { clusterID: "BMSCE004", name: "B.M.S. College of Engineering" },
+      { clusterID: "SJCE005", name: "Sri Jayachamarajendra College of Engineering" },
+      { clusterID: "NITK006", name: "National Institute of Technology Karnataka" },
+      { clusterID: "IISC007", name: "Indian Institute of Science" },
+      { clusterID: "CHRIST008", name: "Christ University" },
+      { clusterID: "JSSSTU009", name: "JSS Science and Technology University" },
+      { clusterID: "VTU010", name: "Visvesvaraya Technological University" }
+    ]
+    
     try {
-      const response = await fetch(`/api/colleges/search?q=${encodeURIComponent(searchTerm)}`)
-      const data = await response.json()
-      setSearchResults(data.data || [])
+      // Simulate API delay
+      await new Promise(resolve => setTimeout(resolve, 500))
+      
+      // Filter colleges based on search term
+      const filteredColleges = dummyColleges.filter(college => 
+        college.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        college.clusterID.toLowerCase().includes(searchTerm.toLowerCase())
+      )
+      
+      setSearchResults(filteredColleges)
     } catch (error) {
       console.error('Search error:', error)
       toast.error('Search failed')
