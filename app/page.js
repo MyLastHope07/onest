@@ -48,11 +48,197 @@ export default function AlumniConnect() {
   const [showPassword, setShowPassword] = useState(false)
   const [isAuthLoading, setIsAuthLoading] = useState(false)
   
-  // Dashboard state
+  // Dashboard state with dummy data for testing
   const [dashboardData, setDashboardData] = useState({
-    startupIdeas: [],
-    jobPosts: [],
-    analytics: {}
+    startupIdeas: [
+      {
+        id: 1,
+        title: "EcoTrack - Carbon Footprint Tracker",
+        description: "A mobile app that helps individuals and businesses track their carbon footprint in real-time. Features include barcode scanning for products, transportation tracking, and personalized recommendations to reduce environmental impact.",
+        tags: ["sustainability", "mobile app", "AI", "environment"],
+        createdAt: "2024-01-15T10:30:00Z",
+        users: {
+          USN: "1MS21CS001",
+          profileData: {
+            name: "Arjun Sharma",
+            avatar: null
+          }
+        }
+      },
+      {
+        id: 2,
+        title: "StudyBuddy - AI-Powered Learning Assistant",
+        description: "An intelligent study companion that creates personalized learning paths, generates practice questions, and provides instant doubt resolution using advanced AI. Perfect for students preparing for competitive exams.",
+        tags: ["education", "AI", "machine learning", "students"],
+        createdAt: "2024-01-14T15:45:00Z",
+        users: {
+          USN: "1MS21CS002",
+          profileData: {
+            name: "Priya Patel",
+            avatar: null
+          }
+        }
+      },
+      {
+        id: 3,
+        title: "LocalMart - Hyperlocal Marketplace",
+        description: "Connect local vendors with customers in their neighborhood. Features include real-time inventory, same-day delivery, and support for local businesses. Focusing on fresh produce and daily essentials.",
+        tags: ["marketplace", "local business", "delivery", "community"],
+        createdAt: "2024-01-13T09:20:00Z",
+        users: {
+          USN: "1MS21CS003",
+          profileData: {
+            name: "Rahul Kumar",
+            avatar: null
+          }
+        }
+      },
+      {
+        id: 4,
+        title: "HealthSync - Telemedicine Platform",
+        description: "A comprehensive telemedicine solution connecting patients with doctors, featuring appointment scheduling, prescription management, health record storage, and emergency consultation services.",
+        tags: ["healthcare", "telemedicine", "web platform", "emergency"],
+        createdAt: "2024-01-12T14:10:00Z",
+        users: {
+          USN: "1MS21CS004",
+          profileData: {
+            name: "Sneha Reddy",
+            avatar: null
+          }
+        }
+      },
+      {
+        id: 5,
+        title: "SkillSwap - Peer Learning Network",
+        description: "A platform where people can teach and learn skills from each other. Users can offer their expertise in exchange for learning something new, creating a barter system for knowledge sharing.",
+        tags: ["education", "peer learning", "skills", "community"],
+        createdAt: "2024-01-11T11:30:00Z",
+        users: {
+          USN: "1MS21CS005",
+          profileData: {
+            name: "Vikram Singh",
+            avatar: null
+          }
+        }
+      }
+    ],
+    jobPosts: [
+      {
+        id: 1,
+        title: "Frontend Developer",
+        description: "We're looking for a passionate Frontend Developer to join our growing team. You'll work on building responsive web applications using React, TypeScript, and modern CSS frameworks. Experience with state management and API integration is preferred.",
+        company: "TechCorp Solutions",
+        location: "Bangalore, India",
+        skills: ["React", "TypeScript", "CSS", "JavaScript", "Redux"],
+        requirements: "2+ years experience, Bachelor's degree in CS or related field",
+        createdAt: "2024-01-16T08:00:00Z",
+        users: {
+          USN: "1MS19CS101",
+          profileData: {
+            name: "Amit Gupta",
+            avatar: null
+          }
+        }
+      },
+      {
+        id: 2,
+        title: "Full Stack Developer",
+        description: "Join our startup as a Full Stack Developer! You'll be working on cutting-edge projects using Node.js, React, and MongoDB. Great opportunity to work in a fast-paced environment with significant growth potential.",
+        company: "InnovateLabs",
+        location: "Hyderabad, India",
+        skills: ["Node.js", "React", "MongoDB", "Express", "AWS"],
+        requirements: "1-3 years experience, strong problem-solving skills",
+        createdAt: "2024-01-15T12:30:00Z",
+        users: {
+          USN: "1MS18CS201",
+          profileData: {
+            name: "Deepika Nair",
+            avatar: null
+          }
+        }
+      },
+      {
+        id: 3,
+        title: "Data Scientist",
+        description: "Exciting opportunity for a Data Scientist to work on machine learning projects in the fintech domain. You'll be analyzing large datasets, building predictive models, and working closely with product teams.",
+        company: "FinTech Innovations",
+        location: "Mumbai, India",
+        skills: ["Python", "Machine Learning", "SQL", "TensorFlow", "Pandas"],
+        requirements: "Master's degree preferred, 2+ years ML experience",
+        createdAt: "2024-01-14T16:45:00Z",
+        users: {
+          USN: "1MS17CS301",
+          profileData: {
+            name: "Rajesh Krishnan",
+            avatar: null
+          }
+        }
+      },
+      {
+        id: 4,
+        title: "DevOps Engineer",
+        description: "We need a skilled DevOps Engineer to help scale our infrastructure. You'll work with Docker, Kubernetes, AWS, and CI/CD pipelines. Perfect role for someone who loves automation and cloud technologies.",
+        company: "CloudScale Systems",
+        location: "Pune, India",
+        skills: ["Docker", "Kubernetes", "AWS", "Jenkins", "Terraform"],
+        requirements: "3+ years DevOps experience, AWS certification preferred",
+        createdAt: "2024-01-13T10:15:00Z",
+        users: {
+          USN: "1MS16CS401",
+          profileData: {
+            name: "Ananya Joshi",
+            avatar: null
+          }
+        }
+      },
+      {
+        id: 5,
+        title: "Product Manager",
+        description: "Looking for a Product Manager to lead our mobile app development. You'll work with cross-functional teams, define product roadmaps, and drive user engagement strategies. Great opportunity for career growth.",
+        company: "MobileFirst Inc",
+        location: "Chennai, India",
+        skills: ["Product Strategy", "Agile", "Analytics", "User Research", "Roadmapping"],
+        requirements: "MBA preferred, 3+ years product management experience",
+        createdAt: "2024-01-12T13:20:00Z",
+        users: {
+          USN: "1MS15CS501",
+          profileData: {
+            name: "Karthik Menon",
+            avatar: null
+          }
+        }
+      },
+      {
+        id: 6,
+        title: "UI/UX Designer",
+        description: "Creative UI/UX Designer needed to design intuitive and beautiful user interfaces. You'll work on web and mobile applications, conduct user research, and create design systems that scale.",
+        company: "DesignHub Studio",
+        location: "Bangalore, India",
+        skills: ["Figma", "Adobe XD", "User Research", "Prototyping", "Design Systems"],
+        requirements: "Portfolio required, 2+ years design experience",
+        createdAt: "2024-01-11T09:30:00Z",
+        users: {
+          USN: "1MS14CS601",
+          profileData: {
+            name: "Meera Agarwal",
+            avatar: null
+          }
+        }
+      }
+    ],
+    analytics: {
+      totalUsers: 1247,
+      activeIdeas: 23,
+      jobPostings: 15,
+      connections: 89,
+      monthlyGrowth: 12.5,
+      topSkills: ["JavaScript", "Python", "React", "Node.js", "Machine Learning"],
+      recentActivity: [
+        { type: "idea", title: "New startup idea posted", time: "2 hours ago" },
+        { type: "job", title: "Frontend Developer position added", time: "4 hours ago" },
+        { type: "connection", title: "5 new mentor connections", time: "1 day ago" }
+      ]
+    }
   })
   const [currentStartupIndex, setCurrentStartupIndex] = useState(0)
   const [swipedIdeas, setSwipedIdeas] = useState(new Set())
