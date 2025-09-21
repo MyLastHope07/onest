@@ -1215,6 +1215,31 @@ export default function AlumniConnect() {
               {/* Create Tab */}
               <TabsContent value="create" className="space-y-6">
                 <div className="grid md:grid-cols-2 gap-6">
+                  {/* File Upload Section - All Roles */}
+                  <Card className="md:col-span-2 backdrop-blur-sm bg-white/90 border-0 shadow-xl animate-in slide-in-from-bottom-4">
+                    <CardHeader>
+                      <CardTitle className="flex items-center space-x-2">
+                        <div className="w-10 h-10 rounded-full bg-gradient-to-r from-indigo-400 to-cyan-500 flex items-center justify-center">
+                          <Upload className="w-5 h-5 text-white" />
+                        </div>
+                        <span>Upload & Share Files</span>
+                      </CardTitle>
+                      <CardDescription>
+                        Share documents, presentations, or media with your alumni network
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <FileUpload 
+                        onFileUpload={(file) => {
+                          toast.success(`File "${file.name}" uploaded successfully!`)
+                          // Here you would typically save to backend
+                        }}
+                        acceptedTypes={['image/', 'video/', 'application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.']}
+                        maxSize={50 * 1024 * 1024} // 50MB
+                        multiple={true}
+                      />
+                    </CardContent>
+                  </Card>
                   {/* Create Startup Idea */}
                   {(['student', 'fresh_alumni'].includes(user?.role)) && (
                     <Card className="backdrop-blur-sm bg-white/90 border-0 shadow-xl animate-in slide-in-from-left-4">
