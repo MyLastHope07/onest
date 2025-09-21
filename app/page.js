@@ -338,7 +338,7 @@ export default function AlumniConnect() {
     toast.success(`Selected: ${college.name}`)
   }
 
-  // Handle authentication
+  // Handle authentication with dummy data for testing
   const handleAuth = async () => {
     setIsAuthLoading(true)
     
@@ -347,74 +347,55 @@ export default function AlumniConnect() {
         // Validate registration
         if (!authData.USN || !authData.gmail || !authData.password || !authData.role || !authData.name) {
           toast.error('Please fill all required fields')
+          setIsAuthLoading(false)
           return
         }
         
         if (authData.password !== authData.confirmPassword) {
           toast.error('Passwords do not match')
+          setIsAuthLoading(false)
           return
         }
 
-        const profileData = {
-          name: authData.name,
-          skills: authData.skills.split(',').map(s => s.trim()).filter(Boolean),
-          bio: authData.bio
-        }
-
-        const response = await fetch('/api/auth/register', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            clusterID: selectedCollege.clusterID,
-            USN: authData.USN,
-            gmail: authData.gmail,
-            password: authData.password,
-            role: authData.role,
-            profileData
-          })
-        })
-
-        const data = await response.json()
-        
-        if (!response.ok) {
-          toast.error(data.error || 'Registration failed')
-          return
-        }
+        // Simulate API delay
+        await new Promise(resolve => setTimeout(resolve, 1000))
 
         toast.success('Registration successful! Please login.')
         setAuthMode('login')
         setAuthData({ ...authData, password: '', confirmPassword: '' })
         
       } else {
-        // Login
+        // Login with dummy authentication
         if (!authData.USN || !authData.password) {
           toast.error('Please enter USN and password')
+          setIsAuthLoading(false)
           return
         }
 
-        const response = await fetch('/api/auth/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            clusterID: selectedCollege.clusterID,
-            USN: authData.USN,
-            password: authData.password
-          })
-        })
+        // Simulate API delay
+        await new Promise(resolve => setTimeout(resolve, 1000))
 
-        const data = await response.json()
-        
-        if (!response.ok) {
-          toast.error(data.error || 'Login failed')
-          return
+        // Create dummy user based on input
+        const dummyUser = {
+          id: Math.random().toString(36).substr(2, 9),
+          USN: authData.USN,
+          gmail: authData.gmail || `${authData.USN.toLowerCase()}@example.com`,
+          role: authData.role || 'student',
+          clusterID: selectedCollege.clusterID,
+          profileData: {
+            name: authData.name || `User ${authData.USN}`,
+            skills: authData.skills ? authData.skills.split(',').map(s => s.trim()).filter(Boolean) : ['JavaScript', 'React'],
+            bio: authData.bio || 'Welcome to Alumni Connect! This is a demo account.',
+            avatar: null
+          }
         }
 
-        setUser(data.user)
+        setUser(dummyUser)
         setCurrentStep('dashboard')
-        toast.success(`Welcome back, ${data.user.profileData?.name || data.user.USN}!`)
+        toast.success(`Welcome back, ${dummyUser.profileData?.name || dummyUser.USN}!`)
         
         // Load dashboard data
-        await loadDashboardData(data.user)
+        await loadDashboardData(dummyUser)
       }
     } catch (error) {
       console.error('Auth error:', error)
