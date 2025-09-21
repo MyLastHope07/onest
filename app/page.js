@@ -1381,72 +1381,19 @@ export default function AlumniConnect() {
                 </div>
               </TabsContent>
 
-              {/* Analytics Tab */}
+              {/* Messages Tab */}
+              <TabsContent value="messages" className="space-y-6">
+                <ChatSystem user={user} selectedCollege={selectedCollege} />
+              </TabsContent>
+
+              {/* Events Tab */}
+              <TabsContent value="events" className="space-y-6">
+                <EventManagement user={user} selectedCollege={selectedCollege} />
+              </TabsContent>
+
+              {/* Analytics Tab - Enhanced */}
               <TabsContent value="analytics" className="space-y-6">
-                <div className="text-center mb-8 space-y-2">
-                  <h2 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                    Analytics Dashboard
-                  </h2>
-                  <p className="text-gray-600">Overview of your college network activity</p>
-                </div>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                  <Card className="backdrop-blur-sm bg-white/90 border-0 shadow-xl transition-all duration-300 hover:shadow-2xl hover:scale-[1.02] animate-in slide-in-from-bottom-4">
-                    <CardContent className="p-6">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <div className="text-2xl font-bold text-gray-800">{dashboardData.analytics.totalUsers || 0}</div>
-                          <div className="text-sm text-gray-500">Total Users</div>
-                        </div>
-                        <div className="w-12 h-12 rounded-full bg-gradient-to-r from-blue-500 to-blue-600 flex items-center justify-center">
-                          <Users className="w-6 h-6 text-white" />
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                  
-                  <Card className="backdrop-blur-sm bg-white/90 border-0 shadow-xl transition-all duration-300 hover:shadow-2xl hover:scale-[1.02] animate-in slide-in-from-bottom-4 delay-100">
-                    <CardContent className="p-6">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <div className="text-2xl font-bold text-gray-800">{dashboardData.analytics.totalIdeas || 0}</div>
-                          <div className="text-sm text-gray-500">Startup Ideas</div>
-                        </div>
-                        <div className="w-12 h-12 rounded-full bg-gradient-to-r from-yellow-500 to-yellow-600 flex items-center justify-center">
-                          <Lightbulb className="w-6 h-6 text-white" />
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                  
-                  <Card className="backdrop-blur-sm bg-white/90 border-0 shadow-xl transition-all duration-300 hover:shadow-2xl hover:scale-[1.02] animate-in slide-in-from-bottom-4 delay-200">
-                    <CardContent className="p-6">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <div className="text-2xl font-bold text-gray-800">{dashboardData.analytics.totalJobs || 0}</div>
-                          <div className="text-sm text-gray-500">Job Posts</div>
-                        </div>
-                        <div className="w-12 h-12 rounded-full bg-gradient-to-r from-green-500 to-green-600 flex items-center justify-center">
-                          <Briefcase className="w-6 h-6 text-white" />
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                  
-                  <Card className="backdrop-blur-sm bg-white/90 border-0 shadow-xl transition-all duration-300 hover:shadow-2xl hover:scale-[1.02] animate-in slide-in-from-bottom-4 delay-300">
-                    <CardContent className="p-6">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <div className="text-2xl font-bold text-gray-800">{dashboardData.analytics.totalInterests || 0}</div>
-                          <div className="text-sm text-gray-500">Connections Made</div>
-                        </div>
-                        <div className="w-12 h-12 rounded-full bg-gradient-to-r from-red-500 to-pink-500 flex items-center justify-center">
-                          <Heart className="w-6 h-6 text-white" />
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                </div>
+                <AdvancedAnalytics user={user} selectedCollege={selectedCollege} dashboardData={dashboardData} />
               </TabsContent>
             </Tabs>
           )}
