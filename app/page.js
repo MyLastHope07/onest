@@ -893,6 +893,29 @@ export default function AlumniConnect() {
                 )}
               </Button>
             </div>
+
+            {/* Social Login Integration */}
+            <SocialLogin 
+              onSocialLogin={(socialData) => {
+                // Mock social login success
+                const mockUser = {
+                  id: socialData.user.id,
+                  clusterID: selectedCollege.clusterID,
+                  USN: `SOCIAL_${Date.now()}`,
+                  gmail: socialData.user.email,
+                  role: 'student',
+                  profileData: {
+                    name: socialData.user.name,
+                    avatar: socialData.user.avatar
+                  }
+                }
+                setUser(mockUser)
+                setCurrentStep('dashboard')
+                toast.success(`Welcome, ${mockUser.profileData.name}!`)
+                loadDashboardData(mockUser)
+              }}
+              showDivider={true}
+            />
           </CardContent>
         </Card>
       </div>
