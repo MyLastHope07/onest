@@ -405,28 +405,17 @@ export default function AlumniConnect() {
     }
   }
 
-  // Load dashboard data with loading states
+  // Load dashboard data with dummy data for testing
   const loadDashboardData = async (currentUser) => {
     setLoadingStates(prev => ({ ...prev, dashboard: true }))
     
     try {
-      const [startupResponse, jobResponse, analyticsResponse] = await Promise.all([
-        fetch(`/api/startup-ideas?clusterID=${currentUser.clusterID}&excludeUserId=${currentUser.id}`),
-        fetch(`/api/job-posts?clusterID=${currentUser.clusterID}`),
-        fetch(`/api/analytics/dashboard?clusterID=${currentUser.clusterID}`)
-      ])
-
-      const [startupData, jobData, analyticsData] = await Promise.all([
-        startupResponse.json(),
-        jobResponse.json(), 
-        analyticsResponse.json()
-      ])
-
-      setDashboardData({
-        startupIdeas: startupData.data || [],
-        jobPosts: jobData.data || [],
-        analytics: analyticsData.data || {}
-      })
+      // Simulate API delay
+      await new Promise(resolve => setTimeout(resolve, 800))
+      
+      // Dashboard data is already set with dummy data in useState
+      // This function now just simulates the loading state
+      toast.success('Dashboard data loaded successfully!')
     } catch (error) {
       console.error('Failed to load dashboard data:', error)
       toast.error('Failed to load dashboard data')
