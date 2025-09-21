@@ -13,7 +13,11 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Progress } from '@/components/ui/progress'
 import { Skeleton } from '@/components/ui/skeleton'
 import { toast } from 'sonner'
-import { Search, GraduationCap, Building2, Users, Briefcase, Lightbulb, Heart, X, BarChart3, Plus, Eye, EyeOff, User, Settings, Edit2, Camera, Mail, Phone, MapPin, Calendar, TrendingUp, Star, MessageCircle, Bell, Menu, ChevronRight, Award, Target, Sparkles } from 'lucide-react'
+import { Search, GraduationCap, Building2, Users, Briefcase, Lightbulb, Heart, X, BarChart3, Plus, Eye, EyeOff, User, Settings, Edit2, Camera, Mail, Phone, MapPin, Calendar, TrendingUp, Star, MessageCircle, Bell, Menu, ChevronRight, Award, Target, Sparkles, Upload, Activity } from 'lucide-react'
+import { ChatSystem } from '@/components/ChatSystem'
+import { EventManagement } from '@/components/EventManagement'
+import { AdvancedAnalytics } from '@/components/AdvancedAnalytics'
+import { FileUpload } from '@/components/FileUpload'
 
 export default function AlumniConnect() {
   // Main app state
