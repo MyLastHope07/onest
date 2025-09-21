@@ -1,5 +1,15 @@
 'use client'
 
+/*
+ * TESTING GUIDE:
+ * 1. Search for any college (try "MSRIT", "RVCE", "PES", etc.)
+ * 2. Register with any USN and details, or login with any USN/password
+ * 3. Explore all tabs: Ideas, Jobs, Messages, Events, Mentorship, Create, Analytics
+ * 4. For college_admin role, you'll see an additional Admin tab
+ * 5. Create new startup ideas and job posts to test functionality
+ * 6. All data is dummy/mock data for testing purposes
+ */
+
 import { useState, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
