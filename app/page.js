@@ -980,7 +980,7 @@ export default function AlumniConnect() {
             <ProfilePage />
           ) : (
             <Tabs defaultValue="startup" className="space-y-6">
-              <TabsList className="grid w-full grid-cols-6 bg-white shadow-sm">
+              <TabsList className={`grid w-full ${user?.role === 'college_admin' ? 'grid-cols-8' : 'grid-cols-7'} bg-white shadow-sm`}>
                 <TabsTrigger value="startup" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-600 data-[state=active]:to-purple-600 data-[state=active]:text-white">
                   <Lightbulb className="w-4 h-4 mr-2" />
                   Ideas
@@ -997,6 +997,10 @@ export default function AlumniConnect() {
                   <Calendar className="w-4 h-4 mr-2" />
                   Events
                 </TabsTrigger>
+                <TabsTrigger value="mentorship" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-600 data-[state=active]:to-purple-600 data-[state=active]:text-white">
+                  <Handshake className="w-4 h-4 mr-2" />
+                  Mentorship
+                </TabsTrigger>
                 <TabsTrigger value="create" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-600 data-[state=active]:to-purple-600 data-[state=active]:text-white">
                   <Plus className="w-4 h-4 mr-2" />
                   Create
@@ -1005,6 +1009,12 @@ export default function AlumniConnect() {
                   <BarChart3 className="w-4 h-4 mr-2" />
                   Analytics
                 </TabsTrigger>
+                {user?.role === 'college_admin' && (
+                  <TabsTrigger value="admin" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-600 data-[state=active]:to-pink-600 data-[state=active]:text-white">
+                    <Shield className="w-4 h-4 mr-2" />
+                    Admin
+                  </TabsTrigger>
+                )}
               </TabsList>
 
               {/* Startup Ideas Tab */}
