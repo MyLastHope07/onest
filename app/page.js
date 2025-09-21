@@ -1429,10 +1429,22 @@ export default function AlumniConnect() {
                 <EventManagement user={user} selectedCollege={selectedCollege} />
               </TabsContent>
 
+              {/* Mentorship Tab */}
+              <TabsContent value="mentorship" className="space-y-6">
+                <MentorshipSystem user={user} selectedCollege={selectedCollege} />
+              </TabsContent>
+
               {/* Analytics Tab - Enhanced */}
               <TabsContent value="analytics" className="space-y-6">
                 <AdvancedAnalytics user={user} selectedCollege={selectedCollege} dashboardData={dashboardData} />
               </TabsContent>
+
+              {/* Admin Tab - Only for College Admins */}
+              {user?.role === 'college_admin' && (
+                <TabsContent value="admin" className="space-y-6">
+                  <AdminPanel user={user} selectedCollege={selectedCollege} />
+                </TabsContent>
+              )}
             </Tabs>
           )}
         </main>
