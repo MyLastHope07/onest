@@ -977,7 +977,7 @@ export default function AlumniConnect() {
             <ProfilePage />
           ) : (
             <Tabs defaultValue="startup" className="space-y-6">
-              <TabsList className="grid w-full grid-cols-4 bg-white shadow-sm">
+              <TabsList className="grid w-full grid-cols-6 bg-white shadow-sm">
                 <TabsTrigger value="startup" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-600 data-[state=active]:to-purple-600 data-[state=active]:text-white">
                   <Lightbulb className="w-4 h-4 mr-2" />
                   Ideas
@@ -985,6 +985,14 @@ export default function AlumniConnect() {
                 <TabsTrigger value="jobs" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-600 data-[state=active]:to-purple-600 data-[state=active]:text-white">
                   <Briefcase className="w-4 h-4 mr-2" />
                   Jobs
+                </TabsTrigger>
+                <TabsTrigger value="messages" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-600 data-[state=active]:to-purple-600 data-[state=active]:text-white">
+                  <MessageCircle className="w-4 h-4 mr-2" />
+                  Messages
+                </TabsTrigger>
+                <TabsTrigger value="events" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-600 data-[state=active]:to-purple-600 data-[state=active]:text-white">
+                  <Calendar className="w-4 h-4 mr-2" />
+                  Events
                 </TabsTrigger>
                 <TabsTrigger value="create" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-600 data-[state=active]:to-purple-600 data-[state=active]:text-white">
                   <Plus className="w-4 h-4 mr-2" />
