@@ -459,7 +459,7 @@ export default function AlumniConnect() {
     }
   }
 
-  // Create new startup idea
+  // Create new startup idea with dummy data
   const handleCreateIdea = async () => {
     if (!newIdea.title || !newIdea.description) {
       toast.error('Please fill title and description')
@@ -469,26 +469,30 @@ export default function AlumniConnect() {
     setLoadingStates(prev => ({ ...prev, ideas: true }))
 
     try {
-      const response = await fetch('/api/startup-ideas', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          owner_id: user.id,
-          clusterID: user.clusterID,
-          title: newIdea.title,
-          description: newIdea.description,
-          tags: newIdea.tags.split(',').map(t => t.trim()).filter(Boolean)
-        })
-      })
+      // Simulate API delay
+      await new Promise(resolve => setTimeout(resolve, 1000))
 
-      if (response.ok) {
-        toast.success('Startup idea created!')
-        setNewIdea({ title: '', description: '', tags: '' })
-        await loadDashboardData(user)
-      } else {
-        const data = await response.json()
-        toast.error(data.error || 'Failed to create idea')
+      // Create new idea object
+      const newIdeaObj = {
+        id: Date.now(),
+        title: newIdea.title,
+        description: newIdea.description,
+        tags: newIdea.tags.split(',').map(t => t.trim()).filter(Boolean),
+        createdAt: new Date().toISOString(),
+        users: {
+          USN: user.USN,
+          profileData: user.profileData
+        }
       }
+
+      // Add to existing ideas
+      setDashboardData(prev => ({
+        ...prev,
+        startupIdeas: [newIdeaObj, ...prev.startupIdeas]
+      }))
+
+      toast.success('Startup idea created!')
+      setNewIdea({ title: '', description: '', tags: '' })
     } catch (error) {
       console.error('Create idea error:', error)
       toast.error('Failed to create idea')
