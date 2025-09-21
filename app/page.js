@@ -501,7 +501,7 @@ export default function AlumniConnect() {
     }
   }
 
-  // Create new job post
+  // Create new job post with dummy data
   const handleCreateJob = async () => {
     if (!newJob.title || !newJob.description) {
       toast.error('Please fill title and description')
@@ -511,29 +511,33 @@ export default function AlumniConnect() {
     setLoadingStates(prev => ({ ...prev, jobs: true }))
 
     try {
-      const response = await fetch('/api/job-posts', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          alumni_id: user.id,
-          clusterID: user.clusterID,
-          title: newJob.title,
-          description: newJob.description,
-          company: newJob.company,
-          location: newJob.location,
-          skills: newJob.skills.split(',').map(s => s.trim()).filter(Boolean),
-          requirements: newJob.requirements
-        })
-      })
+      // Simulate API delay
+      await new Promise(resolve => setTimeout(resolve, 1000))
 
-      if (response.ok) {
-        toast.success('Job post created!')
-        setNewJob({ title: '', description: '', company: '', location: '', skills: '', requirements: '' })
-        await loadDashboardData(user)
-      } else {
-        const data = await response.json()
-        toast.error(data.error || 'Failed to create job post')
+      // Create new job object
+      const newJobObj = {
+        id: Date.now(),
+        title: newJob.title,
+        description: newJob.description,
+        company: newJob.company || 'Your Company',
+        location: newJob.location || 'Remote',
+        skills: newJob.skills.split(',').map(s => s.trim()).filter(Boolean),
+        requirements: newJob.requirements,
+        createdAt: new Date().toISOString(),
+        users: {
+          USN: user.USN,
+          profileData: user.profileData
+        }
       }
+
+      // Add to existing job posts
+      setDashboardData(prev => ({
+        ...prev,
+        jobPosts: [newJobObj, ...prev.jobPosts]
+      }))
+
+      toast.success('Job post created!')
+      setNewJob({ title: '', description: '', company: '', location: '', skills: '', requirements: '' })
     } catch (error) {
       console.error('Create job error:', error)
       toast.error('Failed to create job post')
