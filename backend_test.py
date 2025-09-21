@@ -11,7 +11,7 @@ import uuid
 from datetime import datetime
 
 # Configuration
-BASE_URL = "https://talentlink-28.preview.emergentagent.com/api"
+BASE_URL = "https://status-dashboard-8.preview.emergentagent.com/api"
 HEADERS = {"Content-Type": "application/json"}
 
 class AlumniConnectTester:
